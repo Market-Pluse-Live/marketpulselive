@@ -6,7 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Tv, Radio, Key, Shield, Loader2, AlertCircle, X, Crown, Clock, Sparkles } from "lucide-react";
 import { ViewerLiveGrid } from "./ViewerLiveGrid";
 import { useRole } from "@/lib/role-context";
-import { SubscriptionProvider, useSubscription } from "@/lib/subscription-context";
+import {
+	FREE_WATCH_TIME_SECONDS,
+	SubscriptionProvider,
+	useSubscription,
+} from "@/lib/subscription-context";
 import type { Room } from "@/lib/types";
 
 interface ViewerDashboardProps {
@@ -406,7 +410,7 @@ function UpgradeModal() {
 						{/* Reason message */}
 						<p className="text-gray-400 text-center mb-6">
 							{upgradeReason === "time_expired" 
-								? "Your free 15-minute session has ended. Upgrade to PRO for unlimited access!"
+								? "Your free 90-second session has ended. Upgrade to PRO for unlimited access!"
 								: "You have access to 5 free streams. Upgrade to PRO to unlock all 8 streams!"}
 						</p>
 						
@@ -473,7 +477,7 @@ function FreeTimeIndicator() {
 	if (isPro || watchTimeExpired) return null;
 	
 	// Only show when time is running (user is watching)
-	if (remainingTime >= 15 * 60) return null;
+	if (remainingTime >= FREE_WATCH_TIME_SECONDS) return null;
 	
 	const isLowTime = remainingTime < 5 * 60; // Less than 5 minutes
 	

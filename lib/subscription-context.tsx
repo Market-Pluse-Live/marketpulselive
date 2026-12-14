@@ -5,7 +5,7 @@ import { createContext, useContext, useState, useEffect, useCallback, ReactNode 
 // Free tier limits
 const FREE_STREAM_LIMIT = 5; // First 5 streams are free (indices 0-4)
 const TOTAL_STREAMS = 8; // Total screens available
-const FREE_WATCH_TIME_SECONDS = 15 * 60; // 15 minutes
+export const FREE_WATCH_TIME_SECONDS = 90;
 
 interface SubscriptionContextType {
 	isPro: boolean;

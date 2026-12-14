@@ -9,8 +9,8 @@ const APP_DEVELOPER_COMPANY = "biz_VlcyoPPLQClcwJ";
 // PRO product IDs - businesses pay for these to unlock all features
 // Legacy $99.99 plan (existing subscribers)
 const LEGACY_PRO_PRODUCT_ID = "prod_wQqWrjERBaVub";
-// New $49.99 plan (new subscribers)
-const PRO_PRODUCT_ID = "prod_scecGkLgexWGg";
+// New $9.99/month product (new subscribers)
+const PRO_PRODUCT_ID = "prod_5UjRLWoezwqea";
 
 export default async function ExperiencePage({
 	params,
@@ -32,7 +32,7 @@ export default async function ExperiencePage({
 		const headersList = await headers();
 		const { userId } = await whopsdk.verifyUserToken(headersList);
 		
-		// 1. Check access to PRO products directly (new $49.99 OR legacy $99.99)
+		// 1. Check access to PRO products directly (new $9.99/month OR legacy $99.99)
 		const [newProductAccess, legacyProductAccess] = await Promise.all([
 			whopsdk.users.checkAccess(PRO_PRODUCT_ID, { id: userId }),
 			whopsdk.users.checkAccess(LEGACY_PRO_PRODUCT_ID, { id: userId }),
